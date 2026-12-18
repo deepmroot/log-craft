@@ -1,0 +1,12 @@
+{
+  "name": "archiveDocumentary",
+  "status": "built",
+  "reference": "youtu.be/9iqn1HhFJ6c, and The Question (out/theQuestion-v8b.mp4)",
+  "aspect": "horizontal",
+  "pacing": "slow",
+  "averageShotSeconds": 5,
+  "shots": ["archive", "photo", "type", "lines", "paper", "counter", "chat", "dots", "neural", "attention", "backdrop", "black"],
+  "moves": ["slowPush", "typedText", "letterbox", "grain", "vignette"],
+  "look": { "width": 1920, "height": 1080, "bar": 139, "ground": "#000", "ink": "#e9e4da", "dim": "#a8a296", "mono": "IBM Plex Mono", "sans": "Inter", "grain": 0.13, "vignette": 0.55, "holdAfterTyping": 0.8 },
+  "notes": "2.39 letterbox, real archive film, restrained typed text. Built by `log-craft film`. Every voice line starts on a beat or bar of the score."
+}

@@ -1,0 +1,15 @@
+{
+ "name": "glitch",
+ "about": "Saturated neon colour, tall yellow type, torn frames and colour splits on every beat, white flash on every cut, gold metal word on deep blue at the drop.",
+ "reference": "@amioo1x (work/references/amioo1x)",
+ "look": {
+  "grade": { "mode": "colour", "contrast": 1.6, "gamma": 1.0, "saturation": 1.7, "shadows": [0, 0, 0] },
+  "dark": [0, 0, 0], "paper": [250, 250, 250], "paperInk": [0, 0, 0], "ink": [255, 255, 255],
+  "accent": [255, 230, 0], "glow": [255, 200, 60],
+  "fonts": { "display": "BebasNeue-Regular.ttf", "serif": "DMSerifDisplay-Italic.ttf" },
+  "word": "slam", "drop": "metal", "dropBackground": [4, 20, 60],
+  "grain": 12, "vignette": 0.4, "flash": "white", "shake": 1.4, "split": 28, "beatGlitch": true,
+  "transition": "flash", "push": 1.2,
+  "captions": { "size": 30, "colour": "ink", "y": 0.9 }
+ }
+}

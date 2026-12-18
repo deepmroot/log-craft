@@ -1,0 +1,96 @@
+# Builds the pinned EffectCraft CLI (Matt's live-reload branch) for every platform log-craft supports, packs each with
+# scripts/packEffectcraft.ts, and attaches the archives to the effectcraft-<commit> release, so `log-craft setup`
+# downloads it instead of building from source. Run by hand (Actions > EffectCraft builds > Run workflow) after
+# changing pins.effectcraftCommit, then copy the printed effectcraftBuilds.json into src/setup/ and commit it. A run with `only`
+# indexes just those platforms: merge its platforms into the committed file rather than replacing it.
+name: EffectCraft builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated platforms to build (windows-x64,mac-arm64,linux-x64,linux-arm64); empty builds all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  # Intel Macs have no ready-built archive (GitHub's macos-13 runners are being retired); setup builds from source there.
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          all='[{"os":"windows-latest","platform":"windows-x64"},{"os":"macos-latest","platform":"mac-arm64"},{"os":"ubuntu-22.04","platform":"linux-x64"},{"os":"ubuntu-22.04-arm","platform":"linux-arm64"}]'
+          echo "matrix=$(echo "$all" | jq -c --arg only "$ONLY" 'if $only == "" then . else map(select(.platform as $p | ($only | split(",") | index($p)))) end')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: pick
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.pick.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcursor-dev \
+            libxrandr-dev libxi-dev libfontconfig1-dev libfreetype-dev libgl1-mesa-dev libasound2-dev
+      - run: bun install --frozen-lockfile
+      - name: Check out EffectCraft at the pin
+        shell: bash
+        run: |
+          commit=$(bun -e 'import { pins } from "./src/setup/index"; console.log(pins.effectcraftCommit)')
+          repo=$(bun -e 'import { pins } from "./src/setup/index"; console.log(pins.effectcraftRepo)')
+          git clone --filter=blob:none "$repo" tools/effectcraft
+          git -C tools/effectcraft fetch --quiet origin "$commit"
+          git -C tools/effectcraft checkout --quiet "$commit"
+          echo "SHORT=${commit:0:7}" >> "$GITHUB_ENV"
+      - name: Build
+        run: cargo build --release -p effectcraft-cli
+        working-directory: tools/effectcraft
+      - name: Pack
+        run: bun scripts/packEffectcraft.ts
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="effectcraft-$SHORT"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "EffectCraft $SHORT for log-craft" \
+            --notes "Ready-built EffectCraft CLI (matthewdonsemail-lab/effectcraft, branch matt/live-reload, commit $SHORT). MIT or Apache-2.0. log-craft setup downloads these and checks their SHA-256."
+          gh release upload "$tag" dist/effectcraft/*.zip dist/effectcraft/*.tar.gz --clobber 2>/dev/null || gh release upload "$tag" dist/effectcraft/* --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builds-${{ matrix.platform }}
+          path: src/setup/effectcraftBuilds.json
+
+  index:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: builds-*
+      - name: Merge into one effectcraftBuilds.json
+        run: |
+          # Each job's file also carries the entries committed before it ran: keep only its own platform.
+          for d in builds-*; do p=${d#builds-}; jq --arg p "$p" '{commit, platforms: {($p): .platforms[$p]}}' "$d/effectcraftBuilds.json"; done \
+            | jq -s '{commit: .[0].commit, platforms: (map(.platforms) | add)}' > effectcraftBuilds.json
+          cat effectcraftBuilds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: effectcraftBuilds
+          path: effectcraftBuilds.json

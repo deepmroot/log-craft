@@ -1,0 +1,275 @@
+{
+ "title": "The first bug was alive",
+ "idea": "the first computer bug was a real moth, taped into a logbook in 1947",
+ "style": "launchTrailer",
+ "story": "story.md",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "seconds": 27.609,
+ "lookName": "quiet",
+ "look": {
+  "grade": {
+   "mode": "colour",
+   "contrast": 1.05,
+   "gamma": 1,
+   "saturation": 0.9,
+   "warmth": 0.04,
+   "shadows": [
+    20,
+    19,
+    18
+   ]
+  },
+  "dark": [
+   26,
+   26,
+   26
+  ],
+  "paper": [
+   236,
+   232,
+   224
+  ],
+  "paperInk": [
+   30,
+   30,
+   30
+  ],
+  "ink": [
+   240,
+   236,
+   228
+  ],
+  "accent": [
+   190,
+   200,
+   150
+  ],
+  "glow": [
+   240,
+   236,
+   228
+  ],
+  "fonts": {
+   "display": "DMSerifDisplay-Regular.ttf",
+   "text": "InstrumentSerif-Regular.ttf"
+  },
+  "upper": false,
+  "word": "serif",
+  "drop": "serif",
+  "dropBackground": [
+   22,
+   22,
+   22
+  ],
+  "grain": 4,
+  "vignette": 0.3,
+  "flash": "none",
+  "shake": 0,
+  "split": 0,
+  "transition": "cut",
+  "push": 0.6,
+  "textSize": 1.8,
+  "captions": {
+   "size": 30,
+   "colour": "ink",
+   "y": 0.88
+  }
+ },
+ "music": {
+  "file": "demo/assets/music.mp3",
+  "beats": "work/plan/demo/music-track.json",
+  "gain": 0.85,
+  "drop": 13.212
+ },
+ "hits": [
+  0,
+  "drop",
+  25.217
+ ],
+ "shake": [
+  "drop",
+  24.6132
+ ],
+ "shots": [
+  {
+   "kind": "video",
+   "src": "demo/assets/sageOperators.mp4",
+   "from": 0,
+   "at": 0,
+   "exact": true
+  },
+  {
+   "kind": "text",
+   "text": "Harvard, 1947.",
+   "at": 2.415,
+   "exact": true
+  },
+  {
+   "kind": "video",
+   "src": "demo/assets/sageComputer.mp4",
+   "from": 0,
+   "at": 4.807,
+   "exact": true
+  },
+  {
+   "kind": "flicker",
+   "every": 3,
+   "at": 7.802,
+   "a": {
+    "kind": "video",
+    "src": "demo/assets/sageSwitches.mp4",
+    "from": 0,
+    "at": 0
+   },
+   "b": {
+    "kind": "video",
+    "src": "demo/assets/sageCable.mp4",
+    "from": 0,
+    "tint": [
+     255,
+     196,
+     0
+    ],
+    "at": 0
+   },
+   "exact": true
+  },
+  {
+   "kind": "prompt",
+   "text": "what was the first computer bug?",
+   "at": 10.217,
+   "exact": true
+  },
+  {
+   "kind": "chrome",
+   "text": "BUG",
+   "size": 520,
+   "at": 13.212,
+   "exact": true
+  },
+  {
+   "kind": "photo",
+   "zoom": 2.2,
+   "src": "demo/assets/firstComputerBug1947.jpg",
+   "focus": [
+    0.29,
+    0.62
+   ],
+   "at": 14.396,
+   "exact": true
+  },
+  {
+   "kind": "headline",
+   "kicker": "Logbook, 9 September 1947, 15:45",
+   "lines": [
+    "Relay #70 Panel F (moth) in relay.",
+    "First actual case of bug being found."
+   ],
+   "source": "Harvard Mark II log · Smithsonian",
+   "mark": 1,
+   "at": 18.019,
+   "exact": true
+  },
+  {
+   "kind": "pair",
+   "plain": "Still",
+   "italic": "debugging.",
+   "zoom": 1.3,
+   "src": "demo/assets/firstComputerBug1947.jpg",
+   "focus": [
+    0.29,
+    0.62
+   ],
+   "at": 21.014,
+   "exact": true
+  },
+  {
+   "kind": "text",
+   "text": "Made with log-craft.",
+   "size": 34,
+   "push": 0,
+   "at": 25.217,
+   "exact": true
+  }
+ ],
+ "lines": [
+  {
+   "at": 0.05,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 0,
+   "to": 1.831,
+   "text": "Every app you use has bugs.",
+   "gain": 1.2
+  },
+  {
+   "at": 2.465,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 2.231,
+   "to": 3.792,
+   "text": "But the first one was alive.",
+   "gain": 1.2
+  },
+  {
+   "at": 4.857,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 4.192,
+   "to": 6.816,
+   "text": "September ninth, nineteen forty-seven.",
+   "gain": 1.2
+  },
+  {
+   "at": 7.851999999999999,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 7.216,
+   "to": 9.167,
+   "text": "A giant computer kept failing.",
+   "gain": 1.2
+  },
+  {
+   "at": 10.267000000000001,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 9.567,
+   "to": 11.25,
+   "text": "So engineers opened it up.",
+   "gain": 1.2
+  },
+  {
+   "at": 14.446000000000002,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 11.65,
+   "to": 13.976,
+   "text": "And found a moth. Stuck in a relay.",
+   "gain": 1.2
+  },
+  {
+   "at": 18.069,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 14.376,
+   "to": 16.155,
+   "text": "They taped it into the logbook.",
+   "gain": 1.2
+  },
+  {
+   "at": 21.064,
+   "exact": true,
+   "src": "work/plan/demo/narration.wav",
+   "from": 16.555,
+   "to": 19.354,
+   "text": "Seventy-eight years later, we're still debugging.",
+   "gain": 1.2
+  }
+ ],
+ "fx": [],
+ "credits": "credits.json"
+}

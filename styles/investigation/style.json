@@ -1,0 +1,12 @@
+{
+  "name": "investigation",
+  "status": "built",
+  "reference": "../video-edits/references/investigation_ref.mp4",
+  "aspect": "vertical",
+  "pacing": "frantic",
+  "averageShotSeconds": 0.47,
+  "shots": ["article", "photo", "search", "title"],
+  "moves": ["highlightHeadline", "cameraDrift3d", "punchInPixelate", "typeSearch", "whipBlur", "grain", "vignette"],
+  "look": { "ground": "#ecebe6", "marker": "#ffe14d", "serif": "EB Garamond", "sans": "Inter", "grain": true },
+  "notes": "Real sources as footage. Every article is captured live and the highlight lands on the exact words. Keep shots 1.5-3 s; the reference cuts every ~0.5 s inside shots, so later versions add sub-cuts."
+}

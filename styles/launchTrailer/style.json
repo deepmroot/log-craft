@@ -1,0 +1,46 @@
+{
+  "name": "launchTrailer",
+  "status": "built",
+  "aspect": "horizontal",
+  "pacing": "fast",
+  "engine": "trailer",
+  "field": "launchtrailer",
+  "about": "Fast launch trailer on a music beat grid: mono-graded footage, one accent colour, word slams, white flashes and shake on the drop, real soundbites with word-by-word captions. Rendered frame by frame in Python (src/trailer), not HyperFrames.",
+  "kinds": [
+    "video",
+    "photo",
+    "portrait",
+    "text",
+    "number",
+    "word",
+    "chrome",
+    "prompt",
+    "cart",
+    "dock",
+    "radar",
+    "headline",
+    "pair",
+    "crt",
+    "flicker",
+    "glitch",
+    "logo",
+    "smear"
+  ],
+  "defaults": {
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "accent": [
+      118,
+      185,
+      0
+    ],
+    "glow": [
+      255,
+      214,
+      90
+    ]
+  }
+}

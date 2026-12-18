@@ -1,0 +1,56 @@
+[
+ {
+  "shot": 0,
+  "file": "demo/assets/music.mp3",
+  "source": "openverse",
+  "page": "https://www.jamendo.com/track/1670476",
+  "license": "CC BY 3.0",
+  "credit": "\"Mystical Horror Trailer\" by Soundrider/Dope (Jamendo), CC BY 3.0; a 29 s excerpt",
+  "title": "Mystical Horror Trailer"
+ },
+ {
+  "shot": 7,
+  "file": "demo/assets/firstComputerBug1947.jpg",
+  "source": "commons",
+  "page": "https://commons.wikimedia.org/wiki/File:H96566k.jpg",
+  "license": "Public domain",
+  "credit": "Courtesy of the Naval Surface Warfare Center, Dahlgren, VA. (US Navy), public domain",
+  "title": "First Computer Bug, 1947"
+ },
+ {
+  "source": "archive",
+  "page": "https://archive.org/details/OnGuard1956",
+  "license": "Public domain (Prelinger Archives)",
+  "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+  "title": "On Guard! The Story of SAGE (1956)",
+  "shot": 1,
+  "file": "demo/assets/sageOperators.mp4"
+ },
+ {
+  "source": "archive",
+  "page": "https://archive.org/details/OnGuard1956",
+  "license": "Public domain (Prelinger Archives)",
+  "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+  "title": "On Guard! The Story of SAGE (1956)",
+  "shot": 3,
+  "file": "demo/assets/sageComputer.mp4"
+ },
+ {
+  "source": "archive",
+  "page": "https://archive.org/details/OnGuard1956",
+  "license": "Public domain (Prelinger Archives)",
+  "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+  "title": "On Guard! The Story of SAGE (1956)",
+  "shot": 4,
+  "file": "demo/assets/sageSwitches.mp4"
+ },
+ {
+  "source": "archive",
+  "page": "https://archive.org/details/OnGuard1956",
+  "license": "Public domain (Prelinger Archives)",
+  "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+  "title": "On Guard! The Story of SAGE (1956)",
+  "shot": 4,
+  "file": "demo/assets/sageCable.mp4"
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "source": "49764ef130ad",
+  "platforms": {
+    "linux-arm64": {
+      "file": "fx-49764ef130ad-linux-arm64.tar.gz",
+      "sha256": "4158e8496d3153234df40fb3c8c91afbe37315f57973088d61cc3e855165b893"
+    },
+    "linux-x64": {
+      "file": "fx-49764ef130ad-linux-x64.tar.gz",
+      "sha256": "fd3e86e93d7063a813f7d0ceede41bf9a0ce4559973754c9e1d2ea2cd5ee81b0"
+    },
+    "mac-arm64": {
+      "file": "fx-49764ef130ad-mac-arm64.tar.gz",
+      "sha256": "16caedcedb894531e0a5e92c71c0c492e87e04dd93b44e5f5c319bd47f23b970"
+    },
+    "windows-x64": {
+      "file": "fx-49764ef130ad-windows-x64.zip",
+      "sha256": "90cef076a0194f2dec60f6fc31f5b84a7cdb4889ee9c56feb6e901698675fabe"
+    }
+  }
+}

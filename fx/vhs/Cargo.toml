@@ -1,0 +1,24 @@
+[package]
+name = "logcraft-vhs"
+description = "VHS tape look for EffectCraft (WebAssembly effect plug-in, ABI 1), built on ntsc-rs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Standalone: `cargo build --release --target wasm32-unknown-unknown` here, or `log-craft setup fx`.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# ntsc-rs (MIT OR ISC OR Apache-2.0), cloned by `log-craft setup fx` into tools/fx/ntsc-rs.
+# No rayon: a WebAssembly plug-in runs single-threaded in EffectCraft's sandbox.
+ntsc-rs = { path = "../../tools/fx/ntsc-rs/crates/ntscrs", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1

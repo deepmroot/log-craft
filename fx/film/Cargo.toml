@@ -1,0 +1,21 @@
+[package]
+name = "logcraft-film"
+description = "Film look for EffectCraft (WebAssembly effect plug-in, ABI 1): stock colour, halation, grain, gate weave, flicker"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+logcraft-fx-common = { path = "../common" }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1

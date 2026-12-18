@@ -1,0 +1,12 @@
+[package]
+name = "logcraft-fx-common"
+description = "Shared helpers for log-craft's EffectCraft effect plug-ins: the WebAssembly ABI glue, noise, sampling and blur"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["rlib"]

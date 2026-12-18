@@ -1,0 +1,16 @@
+node_modules/
+work/
+out/
+*.log
+tools/
+.env
+__pycache__/
+*.pyc
+/templates/
+fx/*/target/
+fx/dist/
+library/*
+!library/catalog.json
+
+# Release archives (scripts/packEffectcraft.ts); they go to GitHub Releases, not the repo
+dist/

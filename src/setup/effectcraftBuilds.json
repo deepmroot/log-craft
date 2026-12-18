@@ -1,0 +1,21 @@
+{
+  "commit": "57ae4b0a34107f61cfe768ab02475a8f30851836",
+  "platforms": {
+    "windows-x64": {
+      "file": "effectcraft-57ae4b0-windows-x64.zip",
+      "sha256": "73362d1742d09a7f9d9e1052b915b6d1daf2e1e6017e1a7d596a0fe7f3468a87"
+    },
+    "linux-x64": {
+      "file": "effectcraft-57ae4b0-linux-x64.tar.gz",
+      "sha256": "a7fba2040d3bc4e613a6113002faf6c3074200ba17963061d27ce100fa0fcf21"
+    },
+    "linux-arm64": {
+      "file": "effectcraft-57ae4b0-linux-arm64.tar.gz",
+      "sha256": "72b128585c702f3d1a65d5168da93be75455c31274dfc5d35f36ec35825dc8e7"
+    },
+    "mac-arm64": {
+      "file": "effectcraft-57ae4b0-mac-arm64.tar.gz",
+      "sha256": "868faf6e69d8a3adb1e8a9504b66521318f57a38f8e6e9e05a95680c9562949f"
+    }
+  }
+}

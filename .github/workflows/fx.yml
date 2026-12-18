@@ -1,0 +1,71 @@
+# Builds log-craft's effects (fx/) for every platform with scripts/packFx.ts and attaches them to the fx-<source> release,
+# so `log-craft setup` downloads them and nobody needs Rust. Run by hand (Actions > Effects builds > Run workflow) after
+# changing anything in fx/, then copy the printed fxBuilds.json into src/setup/ and commit it. Until then setup sees that
+# the source has changed and builds it on the user's machine. Intel Macs always build from source.
+name: Effects builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, platform: windows-x64 }
+          - { os: macos-latest, platform: mac-arm64 }
+          - { os: ubuntu-22.04, platform: linux-x64 }
+          - { os: ubuntu-22.04-arm, platform: linux-arm64 }
+    runs-on: ${{ matrix.os }}
+    env:
+      # No Visual C++ runtime needed on the user's machine.
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: "-C target-feature=+crt-static"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: bun install --frozen-lockfile
+      - name: Build and pack
+        run: bun scripts/packFx.ts
+      - name: Try the command on one frame
+        shell: bash
+        run: |
+          exe=fx/cli/target/release/logcraft-fx; [ -f "$exe" ] || exe="$exe.exe"
+          head -c $((64 * 48 * 3)) /dev/zero | "$exe" film 64x48 24 > frame.raw
+          test "$(wc -c < frame.raw)" -eq $((64 * 48 * 3))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fx-${{ matrix.platform }}
+          path: |
+            src/setup/fxBuilds.json
+            dist/fx/
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fx-*
+      - name: Merge the indexes and attach every archive to one release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          jq -s 'if (map(.source) | unique | length) == 1 then {source: .[0].source, platforms: (map(.platforms) | add)}
+            else error("the platforms were built from different sources") end' fx-*/src/setup/fxBuilds.json > fxBuilds.json
+          cat fxBuilds.json
+          tag="fx-$(jq -r .source fxBuilds.json)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "log-craft effects ${tag#fx-}" \
+            --notes "Ready-built log-craft effects: the EffectCraft plug-ins and the logcraft-fx command. MIT; see licences/ in each archive. log-craft setup downloads these and checks their SHA-256."
+          gh release upload "$tag" fx-*/dist/fx/* --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fxBuilds
+          path: fxBuilds.json

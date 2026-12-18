@@ -1,0 +1,5 @@
+export const REPO = 'https://github.com/deepmroot/log-craft'
+export const REPO_API = 'https://api.github.com/repos/deepmroot/log-craft'
+export const QUESTION_URL = 'https://youtu.be/9eRtwM6l_ZU'
+export const LISTENINGKIT = 'https://listeningkit.com'
+export const LOG = 'https://log.listeningkit.com'

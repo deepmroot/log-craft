@@ -1,0 +1,15 @@
+{
+ "name": "quiet",
+ "about": "Calm natural colour, soft dark grey, small serif type, slow pushes, plain cuts, no shake or flash. Confidence by restraint.",
+ "reference": "@kitlangton (work/references/kitlangton)",
+ "look": {
+  "grade": { "mode": "colour", "contrast": 1.05, "gamma": 1.0, "saturation": 0.9, "warmth": 0.04, "shadows": [20, 19, 18] },
+  "dark": [26, 26, 26], "paper": [236, 232, 224], "paperInk": [30, 30, 30], "ink": [240, 236, 228],
+  "accent": [190, 200, 150], "glow": [240, 236, 228],
+  "fonts": { "display": "DMSerifDisplay-Regular.ttf", "text": "InstrumentSerif-Regular.ttf" },
+  "upper": false, "word": "serif", "drop": "serif", "dropBackground": [22, 22, 22],
+  "grain": 4, "vignette": 0.3, "flash": "none", "shake": 0, "split": 0,
+  "transition": "cut", "push": 0.6, "textSize": 1.8,
+  "captions": { "size": 30, "colour": "ink", "y": 0.88 }
+ }
+}

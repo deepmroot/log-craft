@@ -1,0 +1,168 @@
+{
+ "title": "The first bug was alive",
+ "idea": "the first computer bug was a real moth, taped into a logbook in 1947",
+ "style": "launchTrailer",
+ "story": "story.md",
+ "music": {
+  "file": "assets/music.mp3",
+  "drop": 13.21
+ },
+ "voice": {
+  "name": "am_michael"
+ },
+ "shots": [
+  {
+   "kind": "video",
+   "src": "assets/sageOperators.mp4",
+   "from": 0,
+   "say": "Every app you use has bugs.",
+   "beats": 4
+  },
+  {
+   "kind": "text",
+   "text": "Harvard, 1947.",
+   "say": "But the first one was alive.",
+   "beats": 4
+  },
+  {
+   "kind": "video",
+   "src": "assets/sageComputer.mp4",
+   "from": 0,
+   "say": "September ninth, nineteen forty-seven.",
+   "beats": 5
+  },
+  {
+   "kind": "flicker",
+   "every": 3,
+   "say": "A giant computer kept failing.",
+   "beats": 4,
+   "a": {
+    "kind": "video",
+    "src": "assets/sageSwitches.mp4",
+    "from": 0
+   },
+   "b": {
+    "kind": "video",
+    "src": "assets/sageCable.mp4",
+    "from": 0,
+    "tint": [
+     255,
+     196,
+     0
+    ]
+   }
+  },
+  {
+   "kind": "prompt",
+   "text": "what was the first computer bug?",
+   "say": "So engineers opened it up.",
+   "beats": 5
+  },
+  {
+   "kind": "chrome",
+   "text": "BUG",
+   "size": 520,
+   "drop": true,
+   "beats": 2
+  },
+  {
+   "kind": "photo",
+   "zoom": 2.2,
+   "say": "And found a moth. Stuck in a relay.",
+   "beats": 6,
+   "src": "assets/firstComputerBug1947.jpg",
+   "focus": [
+    0.29,
+    0.62
+   ]
+  },
+  {
+   "kind": "headline",
+   "kicker": "Logbook, 9 September 1947, 15:45",
+   "lines": [
+    "Relay #70 Panel F (moth) in relay.",
+    "First actual case of bug being found."
+   ],
+   "source": "Harvard Mark II log · Smithsonian",
+   "mark": 1,
+   "say": "They taped it into the logbook.",
+   "beats": 5
+  },
+  {
+   "kind": "pair",
+   "plain": "Still",
+   "italic": "debugging.",
+   "zoom": 1.3,
+   "say": "Seventy-eight years later, we're still debugging.",
+   "beats": 7,
+   "src": "assets/firstComputerBug1947.jpg",
+   "focus": [
+    0.29,
+    0.62
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Made with log-craft.",
+   "size": 34,
+   "push": 0,
+   "beats": 4
+  }
+ ],
+ "credits": [
+  {
+   "shot": 0,
+   "file": "demo/assets/music.mp3",
+   "source": "openverse",
+   "page": "https://www.jamendo.com/track/1670476",
+   "license": "CC BY 3.0",
+   "credit": "\"Mystical Horror Trailer\" by Soundrider/Dope (Jamendo), CC BY 3.0; a 29 s excerpt",
+   "title": "Mystical Horror Trailer"
+  },
+  {
+   "shot": 7,
+   "file": "demo/assets/firstComputerBug1947.jpg",
+   "source": "commons",
+   "page": "https://commons.wikimedia.org/wiki/File:H96566k.jpg",
+   "license": "Public domain",
+   "credit": "Courtesy of the Naval Surface Warfare Center, Dahlgren, VA. (US Navy), public domain",
+   "title": "First Computer Bug, 1947"
+  },
+  {
+   "source": "archive",
+   "page": "https://archive.org/details/OnGuard1956",
+   "license": "Public domain (Prelinger Archives)",
+   "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+   "title": "On Guard! The Story of SAGE (1956)",
+   "shot": 1,
+   "file": "demo/assets/sageOperators.mp4"
+  },
+  {
+   "source": "archive",
+   "page": "https://archive.org/details/OnGuard1956",
+   "license": "Public domain (Prelinger Archives)",
+   "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+   "title": "On Guard! The Story of SAGE (1956)",
+   "shot": 3,
+   "file": "demo/assets/sageComputer.mp4"
+  },
+  {
+   "source": "archive",
+   "page": "https://archive.org/details/OnGuard1956",
+   "license": "Public domain (Prelinger Archives)",
+   "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+   "title": "On Guard! The Story of SAGE (1956)",
+   "shot": 4,
+   "file": "demo/assets/sageSwitches.mp4"
+  },
+  {
+   "source": "archive",
+   "page": "https://archive.org/details/OnGuard1956",
+   "license": "Public domain (Prelinger Archives)",
+   "credit": "On Guard! The Story of SAGE (1956), IBM, Prelinger Archives",
+   "title": "On Guard! The Story of SAGE (1956)",
+   "shot": 4,
+   "file": "demo/assets/sageCable.mp4"
+  }
+ ]
+}

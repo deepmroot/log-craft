@@ -1,0 +1,15 @@
+{
+ "name": "particle",
+ "about": "Hard black and white, near silent type: close-up footage cut on half beats with white smears, then icons and the logo drawn in glowing dots over a dotted world map, light pulling into the logo, a photo mosaic, a dotted globe, a small end card. One accent colour.",
+ "reference": "@_dhruvxr's Whop film (work/references/dhruvxr)",
+ "look": {
+  "grade": { "mode": "mono", "contrast": 1.7, "gamma": 1.15, "shadows": [0, 0, 0], "highlights": [248, 248, 248] },
+  "dark": [0, 0, 0], "paper": [245, 245, 245], "paperInk": [0, 0, 0], "ink": [240, 240, 240],
+  "accent": [255, 84, 40], "glow": [255, 255, 255],
+  "fonts": { "display": "Inter-Bold.ttf" },
+  "upper": false, "word": "glow", "drop": "glow",
+  "grain": 5, "vignette": 0.5, "flash": "white", "openFlash": false, "shake": 0, "split": 0, "beatGlitch": false,
+  "transition": "cut", "push": 0.8,
+  "captions": { "size": 24, "colour": "ink", "y": 0.9, "upper": false }
+ }
+}

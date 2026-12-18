@@ -1,0 +1,174 @@
+{
+ "field": "launchtrailer",
+ "references": [
+  "work/references/framesbysalman/2128413339974041601.mp4",
+  "work/references/yogesh/2128226443780087808.mp4",
+  "work/references/amioo1x/2127873166185795584.mp4",
+  "work/references/kitlangton/2128180597986385920.mp4"
+ ],
+ "studied": "2026-12-03",
+ "aspect": "horizontal",
+ "pace": {
+  "seconds": {
+   "median": 30.44,
+   "min": 23.08,
+   "max": 95.59
+  },
+  "averageShotSeconds": {
+   "median": 0.92,
+   "min": 0.69,
+   "max": 1.99
+  },
+  "cutsPerMinute": {
+   "median": 63.9,
+   "min": 29.4,
+   "max": 84.6
+  },
+  "curve": [
+   0.94,
+   0.33,
+   0.48,
+   0.4,
+   0.44,
+   0.36,
+   0.48,
+   0.24,
+   0.2,
+   0.24
+  ],
+  "cutsOnBeat": {
+   "median": 0.33,
+   "min": 0.32,
+   "max": 0.4
+  }
+ },
+ "hook": {
+  "firstCutAt": {
+   "median": 0.12,
+   "min": 0.04,
+   "max": 1
+  },
+  "cutsInFirst3s": {
+   "median": 6,
+   "min": 3,
+   "max": 9
+  },
+  "firstWordAt": {
+   "median": 0.21,
+   "min": 0,
+   "max": 12.62
+  }
+ },
+ "picture": {
+  "brightness": {
+   "median": 48,
+   "min": 34.6,
+   "max": 79.8
+  },
+  "key": "low",
+  "contrast": {
+   "median": 45.95,
+   "min": 40.7,
+   "max": 86.5
+  },
+  "saturation": {
+   "median": 0.15,
+   "min": 0.06,
+   "max": 0.26
+  },
+  "colourfulShare": {
+   "median": 0.15,
+   "min": 0.11,
+   "max": 0.19
+  },
+  "mainHues": [
+   "red",
+   "orange",
+   "azure",
+   "yellow",
+   "pink",
+   "cyan"
+  ],
+  "palette": [
+   "#101010",
+   "#030203",
+   "#080708",
+   "#060506",
+   "#e0e2dc",
+   "#ebecec",
+   "#424343",
+   "#383030"
+  ],
+  "letterbox": {
+   "median": 0,
+   "min": 0,
+   "max": 0.1
+  },
+  "motion": {
+   "median": 36.8,
+   "min": 5.61,
+   "max": 57.69
+  }
+ },
+ "composition": {
+  "faceShare": {
+   "median": 0.1,
+   "min": 0.08,
+   "max": 0.57
+  },
+  "shotSizes": {
+   "wide": 0.04,
+   "medium": 0.47,
+   "close": 0.49,
+   "extremeClose": 0
+  }
+ },
+ "sound": {
+  "tempo": {
+   "median": 129.2,
+   "min": 129.2,
+   "max": 143.6
+  },
+  "loudness": {
+   "median": -15.8,
+   "min": -18.5,
+   "max": -8.8
+  },
+  "onsetsPerSecond": {
+   "median": 1.68,
+   "min": 0.09,
+   "max": 5.07
+  },
+  "silentShare": {
+   "median": 0.08,
+   "min": 0.01,
+   "max": 0.16
+  },
+  "energyCurve": [
+   0.62,
+   0.52,
+   0.53,
+   0.84,
+   0.95,
+   0.81,
+   0.77,
+   0.91,
+   0.55,
+   0.47
+  ]
+ },
+ "voice": {
+  "wordsPerMinute": {
+   "median": 190,
+   "min": 146,
+   "max": 391.3
+  },
+  "speechShare": {
+   "median": 0.28,
+   "min": 0.26,
+   "max": 0.77
+  }
+ },
+ "text": null,
+ "notes": []
+}

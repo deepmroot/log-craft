@@ -1,0 +1,15 @@
+{
+  "name": "cinematicLaunch",
+  "status": "draft",
+  "reference": "C:\\Users\\you\\projects\\video-edits\\references\\laurensdp.mp4",
+  "aspect": "horizontal",
+  "pacing": "slow",
+  "averageShotSeconds": 4.12,
+  "moves": [],
+  "look": {
+    "grain": false,
+    "grade": "",
+    "palette": []
+  },
+  "notes": "Fill moves and look by watching the reference and its sheet (work/remix/<style>/sheet.png)."
+}

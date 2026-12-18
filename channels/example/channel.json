@@ -1,0 +1,23 @@
+{
+ "name": "example",
+ "title": "Example documentary channel",
+ "handles": {},
+ "platforms": ["youtube"],
+ "field": "archivedocumentary",
+ "audience": "People curious about how technology happened: long-form viewers who want the story, not the news.",
+ "voice": "Kokoro (free, local), one line at a time",
+ "signature": {
+  "rules": [
+   "2.39 letterbox, slow (about 6 cuts a minute), real archive film, grain",
+   "Music on a beat grid; every voice line starts on a beat or a bar",
+   "An image from frame 1, never text on black",
+   "Every asset has an author, a licence and a page; credits come from the ledger"
+  ]
+ },
+ "ranges": {
+  "musicMoods": ["low drone and piano", "pulsing synth and cello", "tape hiss and music box"],
+  "openings": ["archive establishing shot", "photo push-in", "a close-up object"],
+  "palettes": [["#0b0d10", "#d9e2ea", "#7c8da0"], ["#120c08", "#f1e2c8", "#b48a5a"]]
+ },
+ "taste": []
+}

@@ -1,0 +1,27 @@
+{
+  "name": "redEdit",
+  "status": "built",
+  "aspect": "wide|tall|feed",
+  "pacing": "fast",
+  "engine": "redEdit",
+  "about": "High-contrast red chiaroscuro editorial style: lit 2.5D sculpted busts and eye strips on a beat grid, dark-red block wipes, news headline overlays, and EffectCraft red-finish halation/grain. Declarative JSON shots in src/redEdit.",
+  "kinds": [
+    "panel",
+    "text",
+    "clip",
+    "clipCard"
+  ],
+  "defaults": {
+    "format": "wide",
+    "fps": 30,
+    "ground": "#b90b0f",
+    "finish": {
+      "grain": 0.6,
+      "grainSize": 1.2,
+      "glowThreshold": 85,
+      "glowRadius": 24,
+      "glowIntensity": 0.12,
+      "vignette": 25
+    }
+  }
+}
