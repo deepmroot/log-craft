@@ -3,8 +3,8 @@
 // tool call. Start a job, then poll `job` until it's done. Nothing here posts anywhere or spends money on its own: `film`
 // only calls ElevenLabs when a film's narration has no recorded take, and the tool says so.
 import { spawn } from "node:child_process"
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
-import { extname, join, relative, resolve } from "node:path"
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs"
+import { extname, isAbsolute, join, relative, resolve } from "node:path"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod"
@@ -381,7 +381,9 @@ Write ${folder}/story.md with the viralStory prompt until all five gates pass an
     { title: "Look at an image", description: "Returns a contact sheet, frame sheet or still as an image so you can check your own work: text off-screen, blank shots, wrong highlights, a drifting camera. PNG, JPG or WebP inside the repo.", inputSchema: { path: z.string() }, annotations: { readOnlyHint: true } },
     async ({ path }) => {
       const full = resolve(repoRoot, path)
-      if (relative(repoRoot, full).startsWith("..")) return fail("only images inside the log-craft repo")
+      // On Windows, relative() between two drives gives an absolute path.
+      const within = relative(realpathSync(repoRoot), existsSync(full) ? realpathSync(full) : full)
+      if (within.startsWith("..") || isAbsolute(within)) return fail("only images inside the log-craft repo")
       const type = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" }[extname(full).toLowerCase()]
       if (!type) return fail("png, jpg or webp only")
       if (!existsSync(full)) return fail(`no such image: ${full}`)

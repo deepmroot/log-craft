@@ -5,6 +5,8 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/
 
 async function join(request, env) {
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } })
+  const { success } = await env.JOIN_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })
+  if (!success) return Response.json({ error: 'slow_down' }, { status: 429 })
   const origin = request.headers.get('origin')
   if (origin && origin !== new URL(request.url).origin) return Response.json({ error: 'wrong_origin' }, { status: 403 })
   const text = await request.text()

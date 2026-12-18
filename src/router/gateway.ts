@@ -27,7 +27,9 @@ export async function viaGateway(p: Provider, req: Request, base: string): Promi
   const job = await poll(() => getJson<Job>(`${gatewayUrl()}/v1/jobs/${id}`, auth()), (j) => j.status === "completed" || j.status === "failed", { every: 3000, minutes: 25, what: `log-craft Pro job ${id}` })
   if (job.status === "failed" || !job.file) throw new Error(`log-craft Pro: ${job.error ?? "the job failed"}`)
   const file = `${base}${job.extension ?? ".bin"}`
-  await save({ url: job.file }, file, auth())
+  // The key only goes to the gateway itself, never to another host it points at.
+  const ours = /^https?:/.test(job.file) && new URL(job.file).origin === new URL(gatewayUrl()).origin
+  await save({ url: job.file }, file, ours ? auth() : {})
   return { file, provider: `${p.id} (log-craft Pro)`, title: job.title ?? req.prompt, license: job.license ?? p.license, credit: job.credit ?? p.label, ai: job.ai ?? p.how === "make", cost: job.cost ?? 0 }
 }
 
