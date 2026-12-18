@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { existsSync, rmSync } from "node:fs"
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { direct, run } from "../src/shared/run"
@@ -23,9 +23,25 @@ test("quotes a caller puts around a path come off, and spaces survive", async ()
 
 test("npx runs without a shell", async () => {
   expect(direct("npx", ["--version"])[0]).not.toMatch(/\.(cmd|bat)$/i)
-  expect((await run("npx", ["--version"], { quiet: true })).code).toBe(0)
+  // A machine can have only log-craft's own Node, which isn't on PATH here.
+  if (Bun.which("npx")) expect((await run("npx", ["--version"], { quiet: true })).code).toBe(0)
 })
 
 test("a missing program is 127, not a crash", async () => {
   expect((await run("noSuchProgramHere", [], { quiet: true })).code).toBe(127)
+})
+
+test.if(process.platform === "win32")("tools added to PATH after startup are found, and a .cmd is refused", () => {
+  const dir = mkdtempSync(join(tmpdir(), "logCraftPath"))
+  const key = Object.keys(process.env).find((k) => k.toLowerCase() === "path") ?? "PATH"
+  const before = process.env[key]
+  try {
+    for (const f of ["lateTool.exe", "lateScript.cmd"]) writeFileSync(join(dir, f), "")
+    process.env[key] = `${dir};${before}`
+    expect(direct("lateTool", [])[0].toLowerCase()).toBe(join(dir, "lateTool.exe").toLowerCase())
+    expect(() => direct("lateScript", [])).toThrow("shell")
+  } finally {
+    process.env[key] = before
+    rmSync(dir, { recursive: true, force: true })
+  }
 })

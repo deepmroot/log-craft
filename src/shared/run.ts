@@ -24,9 +24,12 @@ export function direct(cmd: string, args: string[]): [string, string[]] {
   const program = bare(cmd)
   const rest = args.map(bare)
   if (process.platform !== "win32") return [program, rest]
-  const found = existsSync(program) ? program : (Bun.which(program) ?? program)
+  // Bun.which looks at the PATH from startup; log-craft's own tools are added to it after that.
+  const PATH = Object.entries(process.env).find(([k]) => k.toLowerCase() === "path")?.[1] ?? ""
+  const which = (name: string) => Bun.which(name, { PATH })
+  const found = existsSync(program) ? program : (which(program) ?? program)
   if (program === "npx") {
-    const node = Bun.which("node")
+    const node = which("node")
     const cli = [found, node ?? ""].map((f) => join(dirname(f), "node_modules", "npm", "bin", "npx-cli.js")).find((f) => existsSync(f))
     if (node && cli) return [node, [cli, ...rest]]
   }
