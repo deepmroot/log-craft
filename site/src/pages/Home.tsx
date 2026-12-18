@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import Clouds from '../components/Clouds'
 import Waitlist from '../components/Waitlist'
+import XPost from '../components/XPost'
 import { Button, Eyebrow, Loop, Pill, Sticker } from '../components/ui'
 import { Projector, Reveal, Scribble, useInView } from '../components/fx'
 import Switchboard from '../components/Switchboard'
@@ -220,58 +221,50 @@ function Rea() {
           <p className="mt-5 text-[17px] leading-relaxed text-chalk/75">A real run, start to finish, by Codex on gpt-6.3-astra with log-craft. It took a 7-second brand film apart frame by frame, rebuilt its form for log-craft with nothing from the original, then rated its own work.</p>
         </div>
 
-        <div className="mt-14 grid items-stretch gap-5 lg:grid-cols-[1fr_1fr_1.35fr]">
+        <div className="mt-14 grid items-stretch gap-5 lg:grid-cols-2">
           <Reveal className="flex">
-            <a href="https://x.com/0xBenniee/status/2133019320791998469" target="_blank" rel="noreferrer" className="group flex w-full flex-col rounded-[22px] bg-white/[0.04] p-6 ring-1 ring-white/10 transition hover:bg-white/[0.07]">
-              <div className="text-[13px] font-bold uppercase tracking-wider text-teal">1 · The target</div>
-              <div className="chalk mt-4 text-[34px] leading-none text-chalk">a brand film on X</div>
-              <p className="mt-3 text-[14px] text-chalk/60">7 seconds, 60 fps: one symbol pinned at the centre through thirty designed pictures, cut to a chord that keeps slowing down.</p>
-              <span className="mt-auto pt-6 text-[14px] font-bold text-teal group-hover:text-chalk">Watch the original on X →</span>
-            </a>
+            <div className="w-full rounded-[22px] bg-white/[0.04] p-3 ring-1 ring-white/10">
+              <div className="px-3 pb-3 pt-2 text-[13px] font-bold uppercase tracking-wider text-teal">Before · the video it was shown</div>
+              <XPost user="0xBenniee" id="2133019320791998469" title="The original brand film, posted on X by @0xBenniee" tall={[765, 966]} />
+            </div>
           </Reveal>
           <Reveal className="flex" delay={120}>
-            <div className="flex w-full flex-col rounded-[22px] bg-white/[0.04] p-6 ring-1 ring-white/10">
-              <div className="text-[13px] font-bold uppercase tracking-wider text-teal">2 · What REA found</div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {found.map(([n, t]) => (
-                  <div key={t} className="rounded-xl bg-white/5 p-3">
-                    <div className="chalk text-[30px] leading-none text-chalk">{n}</div>
-                    <div className="mt-1 text-[12px] text-chalk/60">{t}</div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 text-[13px] text-chalk/55">Every shot labelled (graphics, product render, live action, still) and checked by eye; eight labels corrected.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={240}>
-            <div className="rounded-[22px] bg-white/[0.04] p-3 ring-1 ring-white/10">
-              <div className="px-3 pb-3 pt-2 text-[13px] font-bold uppercase tracking-wider text-teal">3 · The remake, for log-craft</div>
+            <div className="flex w-full flex-col rounded-[22px] bg-white/[0.04] p-3 ring-1 ring-white/10">
+              <div className="px-3 pb-3 pt-2 text-[13px] font-bold uppercase tracking-wider text-teal">After · remade for log-craft</div>
               <Projector src="/media/reaRemake.mp4" poster="/media/reaRemake.jpg" />
               <p className="px-3 pt-3 text-[13px] text-chalk/55">Same 422 frames, every cut on the same frame, our mark, our drawings, public-domain archive, a synthesised chord. Nothing from the original.</p>
+              <div className="px-3 pt-6">
+                <div className="text-[13px] font-bold uppercase tracking-wider text-teal">What REA found in between</div>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {found.map(([n, t]) => (
+                    <div key={t} className="rounded-xl bg-white/5 p-3">
+                      <div className="chalk text-[30px] leading-none text-chalk">{n}</div>
+                      <div className="mt-1 text-[12px] text-chalk/60">{t}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div ref={ref} className="mt-auto px-3 pb-3 pt-7">
+                <div className="text-[13px] font-bold uppercase tracking-wider text-teal">Then it rates itself</div>
+                <div className="mt-3 flex items-end gap-4">
+                  <span className="text-[60px] font-black leading-none tabular-nums text-chalk">68</span>
+                  <span className="pb-1 text-[14px] text-chalk/60">/ 100 measured<br />structure 100 / 100</span>
+                </div>
+                <p className="mt-3 text-[13px] leading-relaxed text-chalk/65"><code className="rounded bg-white/10 px-1.5 text-teal">log-craft rate</code> scores the remake against the original on every layer. The pictures differ on purpose, because they are ours.</p>
+                <div className="mt-4 space-y-2.5">
+                  {scores.map(([k, v], i) => (
+                    <div key={k} className="grid grid-cols-[64px_1fr_32px] items-center gap-3">
+                      <span className="text-[13px] text-chalk/70">{k}</span>
+                      <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                        <div className="h-full rounded-full bg-gradient-to-r from-teal to-burn transition-[width] duration-[1400ms] ease-out" style={{ width: inView ? `${v}%` : '0%', transitionDelay: `${i * 90}ms` }} />
+                      </div>
+                      <span className="text-right text-[13px] font-bold tabular-nums text-chalk">{v}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
-        </div>
-
-        <div ref={ref} className="mt-10 grid items-center gap-10 rounded-[26px] bg-white/[0.03] p-8 ring-1 ring-white/10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <div className="text-[13px] font-bold uppercase tracking-wider text-teal">4 · It rates itself</div>
-            <div className="mt-4 flex items-end gap-4">
-              <span className="text-[72px] font-black leading-none tabular-nums text-chalk">68</span>
-              <span className="pb-2 text-[15px] text-chalk/60">/ 100 measured<br />structure 100 / 100</span>
-            </div>
-            <p className="mt-4 text-[14px] leading-relaxed text-chalk/65"><code className="rounded bg-white/10 px-1.5 text-teal">log-craft rate</code> scores the remake against the target on every layer, and the agent adds its own honest review. Pacing and colour land; the pictures differ on purpose, because they are ours.</p>
-          </div>
-          <div className="space-y-3">
-            {scores.map(([k, v], i) => (
-              <div key={k} className="grid grid-cols-[72px_1fr_36px] items-center gap-3">
-                <span className="text-[14px] text-chalk/70">{k}</span>
-                <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full bg-gradient-to-r from-teal to-burn transition-[width] duration-[1400ms] ease-out" style={{ width: inView ? `${v}%` : '0%', transitionDelay: `${i * 90}ms` }} />
-                </div>
-                <span className="text-right text-[14px] font-bold tabular-nums text-chalk">{v}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

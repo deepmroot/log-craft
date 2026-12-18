@@ -72,15 +72,23 @@ export function Projector({ src, poster, className = '', label, controls = false
   const box = useRef<HTMLDivElement>(null)
   const vid = useRef<HTMLVideoElement>(null)
   const [seen, setSeen] = useState(false)
+  const [shown, setShown] = useState(false)
   useEffect(() => {
     const el = box.current
     if (!el) return
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setSeen(true); if (!controls) vid.current?.play().catch(() => {}) } else if (!controls) vid.current?.pause()
+      setShown(e.isIntersecting)
+      if (e.isIntersecting) setSeen(true)
     }, { rootMargin: '150px', threshold: 0.2 })
     io.observe(el)
     return () => io.disconnect()
-  }, [controls])
+  }, [])
+  // Play once the file is set: setting it resets the video, which would cancel an earlier play.
+  useEffect(() => {
+    if (controls) return
+    if (seen && shown) vid.current?.play().catch(() => {})
+    else vid.current?.pause()
+  }, [seen, shown, controls])
   return (
     <div ref={box} className={`reveal ${seen ? 'in' : ''} ${className}`}>
       <div className={`projector rounded-[20px] ${ratio}`}>

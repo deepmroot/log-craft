@@ -40,18 +40,22 @@ export function Sticker({ colour, className = '', rotate = 0 }: { colour: 'orang
 export function Loop({ name, className = '', label }: { name: string; className?: string; label?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [seen, setSeen] = useState(false)
+  const [shown, setShown] = useState(false)
   useEffect(() => {
     const v = ref.current
     if (!v) return
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setSeen(true); v.play().catch(() => {}) } else v.pause()
+      setShown(e.isIntersecting)
+      if (e.isIntersecting) setSeen(true)
     }, { rootMargin: '200px' })
     io.observe(v)
     return () => io.disconnect()
   }, [])
+  // Play once the file is set: setting it resets the video, which would cancel an earlier play.
+  useEffect(() => { if (seen && shown) ref.current?.play().catch(() => {}); else ref.current?.pause() }, [seen, shown])
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-slate-900 ${className}`}>
-      <video ref={ref} className="block h-full w-full object-cover" muted loop playsInline preload="none" poster={`/media/${name}.jpg`} src={seen ? `/media/${name}.mp4` : undefined} />
+      <video ref={ref} className="block h-full w-full object-cover" muted loop playsInline onClick={(e) => { e.currentTarget.play().catch(() => {}) }} preload="none" poster={`/media/${name}.jpg`} src={seen ? `/media/${name}.mp4` : undefined} />
       {label && <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{label}</span>}
     </div>
   )
