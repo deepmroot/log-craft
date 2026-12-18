@@ -6,7 +6,7 @@ light leaks, film burns, VHS tracking, TV static, a cream flash, a CRT mask, cha
 film stocks and the thermal look. A few come from public-domain or CC0 sources with their credit: a stained film
 leader run-out (Internet Archive, public domain mark) and sound effects (Freesound through Openverse, CC0 only).
 
-Run from the repo root:  tools/python/Scripts/python -X utf8 src/library/make.py [--only id,id]
+Run from the repo root:  tools/python/Scripts/python -X utf8 src/library/make.py [--only id,id] [--local]
 """
 import json
 import math
@@ -23,7 +23,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 LIB = ROOT / "library"
-PREV = ROOT / "site" / "public" / "library"
+# --local (what setup runs): nothing tracked by git changes, so a later `git pull` still works.
+LOCAL = "--local" in sys.argv
+PREV = LIB / "previews" if LOCAL else ROOT / "site" / "public" / "library"
+CATALOG = LIB / ("catalog.local.json" if LOCAL else "catalog.json")
 W, H, FPS = 1920, 1080, 24
 UA = {"User-Agent": "log-craft/0.3 (open-source video tool)"}
 FFMPEG = str(ROOT / "tools" / "ffmpeg" / "bin" / ("ffmpeg.exe" if os.name == "nt" else "ffmpeg"))
@@ -374,9 +377,10 @@ def main():
 
     LIB.mkdir(exist_ok=True)
     out = {"name": "log-craft free starter library", "version": 1, "licence": "Own assets CC0-1.0; others as listed per asset", "assets": catalog}
-    json.dump(out, open(LIB / "catalog.json", "w", encoding="utf-8"), indent=1)
-    (ROOT / "site" / "src" / "library.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    print(f"{len(catalog)} assets -> library/catalog.json")
+    CATALOG.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    if not LOCAL:
+        (ROOT / "site" / "src" / "library.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(f"{len(catalog)} assets -> library/{CATALOG.name}")
 
 
 if __name__ == "__main__":

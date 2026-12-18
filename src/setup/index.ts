@@ -480,7 +480,7 @@ export const parts: Part[] = [
     install: async () => {
       if (!existsSync(tools.python)) throw new Error("needs Python: run `log-craft setup python` first")
       say("building the library (textures, overlays, transitions, LUTs and chalk from code; sounds from Openverse, CC0 only)")
-      const r = await run(`"${tools.python}"`, ["-X", "utf8", `"${join(repoRoot, "src", "library", "make.py")}"`])
+      const r = await run(`"${tools.python}"`, ["-X", "utf8", `"${join(repoRoot, "src", "library", "make.py")}"`, "--local"])
       if (r.code !== 0) throw new Error("the library build failed; read the output above")
     },
   },

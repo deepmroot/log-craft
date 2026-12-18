@@ -132,7 +132,7 @@ function CinemaBanner() {
           <div className={`absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 px-6 pb-10 transition-all duration-700 sm:px-16 sm:pb-16 ${playing ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'}`}>
             <div>
               <div className="chalk text-[44px] leading-none text-chalk sm:text-[76px]">Made by you</div>
-              <div className="mt-3 max-w-md text-[13px] text-chalk/70">Made with log-craft and its own film, VHS and CRT effects. Archive: Prelinger Archives and Wikimedia Commons (public domain); city footage: Pixabay.</div>
+              <div className="mt-3 max-w-md text-[13px] text-chalk/70">Made with log-craft and its own film, VHS and CRT effects. Archive: Prelinger Archives and Wikimedia Commons (public domain); city footage: Pixabay. Voice and music: ElevenLabs (AI).</div>
             </div>
             <button onClick={watch} className="shadow-hard group flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-[15px] font-bold text-ink transition hover:scale-[1.03]">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-white transition group-hover:bg-burn">▶</span>

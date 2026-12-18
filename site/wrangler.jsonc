@@ -1,0 +1,17 @@
+{
+  // Hosts the built site on Cloudflare: bun run build, then npx wrangler deploy
+  "name": "log-craft-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Created on the first deploy.
+  "kv_namespaces": [{ "binding": "WAITLIST" }],
+  "routes": [{ "pattern": "craft.listeningkit.com", "custom_domain": true }]
+}

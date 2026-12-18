@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-/** Pro waitlist: the same newsletter endpoint as log (rewritten to listeningkit.com by vercel.json). */
+/** Pro waitlist: worker/index.js keeps the address. */
 export default function Waitlist() {
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
@@ -8,7 +8,7 @@ export default function Waitlist() {
     e.preventDefault()
     setState('sending')
     try {
-      const r = await fetch('/api/kit/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, offer: 'log-craft-pro' }) })
+      const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
       setState(r.ok ? 'done' : 'error')
     } catch {
       setState('error')

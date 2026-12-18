@@ -20,6 +20,8 @@ fi
 
 if [ -d "$DIR/.git" ]; then
   say "Updating $DIR"
+  # Early versions rewrote these files while installing, which would stop the update.
+  git -C "$DIR" checkout -q -- library/catalog.json site/src/library.json site/public/library demo/film.json demo/credits.json 2>/dev/null || true
   git -C "$DIR" pull --ff-only
 else
   say "Getting log-craft into $DIR"

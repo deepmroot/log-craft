@@ -19,6 +19,8 @@ if (-not (Get-Command bun -ErrorAction SilentlyContinue)) {
 
 if (Test-Path (Join-Path $dir '.git')) {
   Say "Updating $dir"
+  # Early versions rewrote these files while installing, which would stop the update.
+  git -C $dir checkout -q -- library/catalog.json site/src/library.json site/public/library demo/film.json demo/credits.json
   git -C $dir pull --ff-only
 } else {
   Say "Getting log-craft into $dir"

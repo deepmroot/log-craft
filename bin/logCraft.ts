@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { cpSync, readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, join, relative, resolve } from "node:path"
 import { remix } from "../src/remix"
 import { build, readBrief } from "../src/build"
@@ -157,7 +157,12 @@ async function main(argv: string[]) {
   if (command === "demo") {
     const missing = (await doctor()).parts.filter((part) => ["python", "ffmpeg", "voice"].includes(part.id) && !part.ok)
     if (missing.length) throw new Error(`the demo needs ${missing.map((m) => m.id).join(", ")}: run  bun bin/logCraft.ts setup ${missing.map((m) => m.id).join(" ")}`)
-    return main(["plan", join(import.meta.dir, "..", "demo", "plan.json"), "--render", ...argv.slice(1)])
+    // An agent or a script can't answer the look question, so the demo gets one. In a terminal it still asks.
+    const look = argv.includes("--look") || (process.stdin.isTTY && !argv.includes("--json")) ? [] : ["--look", "cinema"]
+    // Rendered from a copy: compiling writes film.json and credits.json beside the plan, and demo/ is tracked by git.
+    const copy = join(import.meta.dir, "..", "work", "demo")
+    cpSync(join(import.meta.dir, "..", "demo"), copy, { recursive: true })
+    return main(["plan", join(copy, "plan.json"), "--render", ...argv.slice(1), ...look])
   }
   if (command === "doctor") {
     const report = await doctor()
